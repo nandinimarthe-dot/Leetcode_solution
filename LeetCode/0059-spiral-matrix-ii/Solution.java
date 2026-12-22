@@ -1,41 +1,38 @@
 class Solution {
     public int[][] generateMatrix(int n) {
-
         int[][] matrix = new int[n][n];
 
         int top = 0;
         int bottom = n - 1;
         int left = 0;
         int right = n - 1;
-
         int num = 1;
 
         while (top <= bottom && left <= right) {
-
-            // Step 1: Left to Right
-            for (int i = left; i <= right; i++) {
-                matrix[top][i] = num++;
+            // 1. Fill left to right along the top row
+            for (int col = left; col <= right; col++) {
+                matrix[top][col] = num++;
             }
             top++;
 
-            // Step 2: Top to Bottom
-            for (int i = top; i <= bottom; i++) {
-                matrix[i][right] = num++;
+            // 2. Fill top to bottom along the right column
+            for (int row = top; row <= bottom; row++) {
+                matrix[row][right] = num++;
             }
             right--;
 
-            // Step 3: Right to Left
+            // 3. Fill right to left along the bottom row
             if (top <= bottom) {
-                for (int i = right; i >= left; i--) {
-                    matrix[bottom][i] = num++;
+                for (int col = right; col >= left; col--) {
+                    matrix[bottom][col] = num++;
                 }
                 bottom--;
             }
 
-            // Step 4: Bottom to Top
+            // 4. Fill bottom to top along the left column
             if (left <= right) {
-                for (int i = bottom; i >= top; i--) {
-                    matrix[i][left] = num++;
+                for (int row = bottom; row >= top; row--) {
+                    matrix[row][left] = num++;
                 }
                 left++;
             }
